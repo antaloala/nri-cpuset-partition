@@ -13,8 +13,8 @@ import (
 
 	"github.com/containerd/nri/pkg/api"
 
-	"github.com/antaloala/nri-cpuset-partition/internal/cgroup"
-	"github.com/antaloala/nri-cpuset-partition/internal/cpuset"
+	"github.com/suse-edge/nri-cpuset-partition/internal/cgroup"
+	"github.com/suse-edge/nri-cpuset-partition/internal/cpuset"
 )
 
 // The tests drive the plugin against a cgroup tree made of plain files. The

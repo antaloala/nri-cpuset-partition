@@ -24,8 +24,8 @@ import (
 	"github.com/containerd/nri/pkg/api"
 	"github.com/containerd/nri/pkg/stub"
 
-	"github.com/antaloala/nri-cpuset-partition/internal/cgroup"
-	"github.com/antaloala/nri-cpuset-partition/internal/cpuset"
+	"github.com/suse-edge/nri-cpuset-partition/internal/cgroup"
+	"github.com/suse-edge/nri-cpuset-partition/internal/cpuset"
 )
 
 // Config holds the plugin's tunables. The same fields can be supplied by NRI

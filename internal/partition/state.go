@@ -7,8 +7,8 @@ import (
 
 	"github.com/containerd/nri/pkg/api"
 
-	"github.com/antaloala/nri-cpuset-partition/internal/cgroup"
-	"github.com/antaloala/nri-cpuset-partition/internal/cpuset"
+	"github.com/suse-edge/nri-cpuset-partition/internal/cgroup"
+	"github.com/suse-edge/nri-cpuset-partition/internal/cpuset"
 )
 
 // The annotation this plugin reacts to, in its pod-wide and per-container

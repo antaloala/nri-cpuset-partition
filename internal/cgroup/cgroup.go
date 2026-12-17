@@ -12,7 +12,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/antaloala/nri-cpuset-partition/internal/cpuset"
+	"github.com/suse-edge/nri-cpuset-partition/internal/cpuset"
 )
 
 // The cpuset controller files this plugin touches.

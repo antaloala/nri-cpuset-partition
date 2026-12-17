@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/antaloala/nri-cpuset-partition/internal/cpuset"
+	"github.com/suse-edge/nri-cpuset-partition/internal/cpuset"
 )
 
 func testManager(root string) *Manager {

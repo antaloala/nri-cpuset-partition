@@ -28,8 +28,8 @@ import (
 
 	"github.com/containerd/nri/pkg/stub"
 
-	"github.com/antaloala/nri-cpuset-partition/internal/cgroup"
-	"github.com/antaloala/nri-cpuset-partition/internal/partition"
+	"github.com/suse-edge/nri-cpuset-partition/internal/cgroup"
+	"github.com/suse-edge/nri-cpuset-partition/internal/partition"
 )
 
 // Command nri-cpuset-partition runs the NRI plugin that turns the cgroups of

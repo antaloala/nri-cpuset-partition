@@ -1,4 +1,4 @@
-module github.com/antaloala/nri-cpuset-partition
+module github.com/suse-edge/nri-cpuset-partition
 
 go 1.26.0
 
