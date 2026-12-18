@@ -1,12 +1,12 @@
 # nri-cpuset-partition
 
 An NRI plugin that converts the cgroup (v2) of a Kubernetes-orchestrated
-container —which has been assigned exclusive access to CPUs— into a
-**cgroup v2 cpuset remote partition**, handing the exclusive cpu reservation
+container —which has been granted exclusive access to specific CPUs— into
+a **cpuset remote partition**, handing the exclusive cpu reservation
 down from `kubepods.slice` on the way.
 
-For lower implementation details: see section `[C] PROPOSED SOLUTION` of
-`./docs/WHAT-WHY-HOW.md`.
+For lower-level implementation details: see section `[C] Proposed Solution`
+of `./docs/WHAT-WHY-HOW.md`.
 
 ## Why it is needed
 
