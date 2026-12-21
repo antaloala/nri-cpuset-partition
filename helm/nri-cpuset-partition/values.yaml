@@ -1,0 +1,54 @@
+images:
+  nriCpusetPartitionPlugin:
+    repository: registry.opensuse.org/isv/suse/edge/factory/images/nri-cpuset-partition
+    # Empty: use the chart's appVersion, so that bumping Chart.yaml is enough.
+    tag: ""
+    pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+configParameters:
+  nriCpusetPartitionPlugin:
+    pluginName: "cpuset-partition"
+    # Index decides the plugin ordering; leave room below for plugins
+    # that have to adjust resources before this one reads them.
+    pluginIndex: 50
+    resyncPeriod: 10s
+    logLevel: "info"
+    # cpuset.cpus.partition value (member, root or isolated) for the containers
+    # given exclusive cpus by the CPU Manager in pods that carry no
+    # cpuset-partition.nri.io annotation at all. "member" leaves them alone;
+    # never used for a pod with any such annotation. Use "isolated" with care:
+    # it reaches every non-annotated Guaranteed pod with integer cpus.
+    partitionValueForNonAnnotatedPod: "member"
+    # Name of kubelet's pod cgroup tree below /sys/fs/cgroup, which depends on
+    # kubelet's cgroup driver:
+    #   - "kubepods.slice" with the systemd driver (the RKE2 default)
+    #   - "kubepods"       with the cgroupfs driver
+    # Only used at startup, to clean up the reservations and partitions a
+    # previous run left behind; the plugin warns if it is wrong.
+    kubepodsCgroup: "kubepods.slice"
+    dryRunMode: false
+
+resources:
+  nriCpusetPartitionPlugin:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 128Mi
+
+prioritySettings:
+  nriCpusetPartitionPlugin:
+    priorityClassName: system-node-critical
+
+# nodeSelectors:
+#   nriCpusetPartitionPlugin:
+#     cpu-isolation: "true"
+
+tolerations:
+  nriCpusetPartitionPlugin:
+    - operator: Exists

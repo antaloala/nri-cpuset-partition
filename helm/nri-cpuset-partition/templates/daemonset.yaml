@@ -1,0 +1,103 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: {{ include "nri-cpuset-partition.fullname" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "nri-cpuset-partition.labels" . | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "nri-cpuset-partition.selectorLabels" . | nindent 6 }}
+  updateStrategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        {{- include "nri-cpuset-partition.labels" . | nindent 8 }}
+    spec:
+      {{- with (.Values.prioritySettings).nriCpusetPartitionPlugin }}
+      # The plugin is part of the node's cpu management; it must be scheduled
+      # before the workloads whose partitions it creates, and never evicted.
+      priorityClassName: {{ .priorityClassName | quote }}
+      {{- end }}
+      hostNetwork: false
+      {{- with (.Values.nodeSelectors).nriCpusetPartitionPlugin }}
+      # Restrict the rollout to the nodes where the cpu isolation is actually
+      # configured; label them first, or drop the selector to run everywhere.
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with (.Values.tolerations).nriCpusetPartitionPlugin }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      terminationGracePeriodSeconds: 10
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+      - name: plugin
+        image: "{{ .Values.images.nriCpusetPartitionPlugin.repository }}:{{ .Values.images.nriCpusetPartitionPlugin.tag | default .Chart.AppVersion }}"
+        {{- with .Values.images.nriCpusetPartitionPlugin.pullPolicy }}
+        imagePullPolicy: {{ . }}
+        {{- end }}
+        {{- with (.Values.configParameters).nriCpusetPartitionPlugin }}
+        args:
+        - --plugin-name={{ .pluginName }}
+        {{- $idx := toString .pluginIndex }}
+        {{- if not (regexMatch "^[0-9]{1,2}$" $idx) }}
+          {{- fail (printf "configParameters.nriCpusetPartitionPlugin.pluginIndex must be 0-99, got %q" $idx) }}
+        {{- end }}
+         # NRI requires exactly two digits; containerd rejects anything else at
+         # registration and the plugin would retry forever without ever running.
+        - --plugin-index={{ printf "%02d" (atoi $idx) }}
+        - --resync-period={{ .resyncPeriod }}
+        - --log-level={{ .logLevel }}
+        {{- $nonAnnotatedPod := .partitionValueForNonAnnotatedPod | default "member" }}
+        {{- if not (has $nonAnnotatedPod (list "member" "root" "isolated")) }}
+          {{- fail (printf "configParameters.nriCpusetPartitionPlugin.partitionValueForNonAnnotatedPod must be member, root or isolated, got %q" $nonAnnotatedPod) }}
+        {{- end }}
+        {{- if ne $nonAnnotatedPod "member" }}
+        # Only passed when not "member", the plugin's own default, so that the
+        # chart keeps working with images that predate this flag.
+        - --partition-value-for-non-annotated-pod={{ $nonAnnotatedPod }}
+        {{- end }}
+        {{- $kubepods := .kubepodsCgroup | default "kubepods.slice" }}
+        {{- if or (hasPrefix "/" $kubepods) (contains ".." $kubepods) }}
+          {{- fail (printf "configParameters.nriCpusetPartitionPlugin.kubepodsCgroup must be a name below the cgroup root, got %q" $kubepods) }}
+        {{- end }}
+        {{- if ne $kubepods "kubepods.slice" }}
+        # Only passed when not the plugin's own default; "kubepods" with
+        # kubelet's cgroupfs driver.
+        - --kubepods-cgroup={{ $kubepods }}
+        {{- end }}
+        {{- if .dryRunMode }}
+        - --dry-run
+        {{- end }}
+        {{- end }}
+        securityContext:
+          # Writing cpuset.cpus.exclusive and cpuset.cpus.partition on the
+          # host cgroup tree needs full privileges; dropping to
+          # CAP_DAC_OVERRIDE alone is not enough with SELinux enforcing.
+          privileged: true
+          runAsUser: 0
+        {{- with (.Values.resources).nriCpusetPartitionPlugin }}
+        resources:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        volumeMounts:
+        - name: nri-socket
+          mountPath: /var/run/nri
+        - name: cgroupfs
+          mountPath: /sys/fs/cgroup
+      volumes:
+      - name: nri-socket
+        hostPath:
+          path: /var/run/nri
+          type: Directory
+      - name: cgroupfs
+        hostPath:
+          path: /sys/fs/cgroup
+          type: Directory

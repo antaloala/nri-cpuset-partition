@@ -1,0 +1,17 @@
+{{ include "nri-cpuset-partition.fullname" . }} is deployed to namespace {{ .Release.Namespace }}.
+
+Before relying on it, check on every target node:
+
+  * NRI is enabled in containerd:   ls -l /var/run/nri/nri.sock
+    (pods stay in ContainerCreating with a hostPath mount error otherwise)
+
+  * The namespace allows privileged pods. On RKE2 with profile: cis:
+      kubectl label namespace {{ .Release.Namespace }} pod-security.kubernetes.io/enforce=privileged
+{{- if (.Values.configParameters).nriCpusetPartitionPlugin.dryRunMode }}
+
+DRY-RUN MODE: no cgroup is modified. Check what would be written with:
+  kubectl -n {{ .Release.Namespace }} logs -l app.kubernetes.io/name={{ include "nri-cpuset-partition.name" . }} | grep 'DRY RUN'
+{{- else }}
+
+Tip: first install on a new node with --set configParameters.nriCpusetPartitionPlugin.dryRunMode=true
+{{- end }}
