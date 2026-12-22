@@ -5,8 +5,8 @@ container —which has been granted exclusive access to specific CPUs— into
 a **cpuset remote partition**, handing the exclusive cpu reservation
 down from `kubepods.slice` on the way.
 
-For lower-level implementation details: see section `[C] Proposed Solution`
-of `./docs/WHAT-WHY-HOW.md`.
+For lower-level implementation details: see
+[section [C] "Proposed Solution" of WHAT-WHY-HOW.md](./docs/WHAT-WHY-HOW.md#c-proposed-solution).
 
 ## Why it is needed
 
@@ -151,20 +151,22 @@ Everything runs under a single mutex, which is what makes concurrent container
 events safe: two pods starting at once cannot have one's write to
 `<cgroups2-mount-path>/kubepods.slice/cpuset.cpus.exclusive` drop the other's cores,
 because each recomputes the full union rather than editing what it read. The same
-applies for two containers in the scope of the same Guaranteed Qos pod (i.e., write to
+applies for two containers in the scope of the same Guaranteed QoS pod (i.e., write to
 `<cgroups2-mount-path>/kubepods.slice/kubepods-pod<uid>.slice/cpuset.cpus.exclusive`)
 
 ### Lifecycle
 
 | NRI event                                   | action                                                      |
 |-----------------------------------------|-------------------------------------------------------------|
-| `Synchronize`                           | adopt running containers, release partitions and reservations nobody wants any more (see [below](#restarts-crashes-and-pods-that-predate-the-plugin)) |
+| `Configure`                             | load the optional plugin configuration; subscribe to every event the plugin handles (no cgroup change) |
+| `Synchronize`                           | adopt running containers, release partitions and reservations nobody wants any more (see [below](#plugin-restarts-crashes-and-pods-creations-that-predate-the-plugin-deployment)) |
 | `PostCreateContainer`, `PostStartContainer` | create the partition                                    |
 | `UpdateContainer`                       | dismantle the partition so the runtime's `cpuset.cpus` write cannot be rejected |
 | `PostUpdateContainer`                   | rebuild it against the new cpuset                           |
 | `StopContainer`                         | demote the leaf; keep the pod's reservation                 |
 | `StopContainer` (last container of the pod stopped)       | release the pod's reservation from the ancestors            |
 | `RemoveContainer`, `StopPodSandbox`, `RemovePodSandbox` | same, as backstops                          |
+| `Shutdown`                              | runtime going down: nothing, unless `--cleanup-on-exit` is set, then release every partition and reservation |
 | every `--resync-period` (10s)           | repair partitions kubelet knocked out, follow a changed cpuset |
 
 A container that stops while siblings in the same pod are still running has
@@ -273,17 +275,30 @@ Limits:
 
 ```sh
 make check build                         # gofmt, vet, race tests, static binary in bin/
-make image-push IMAGE=...                # container image
 make image-build IMAGE=...               # container image
-kubectl apply -f deploy/daemonset.yaml
+make image-push IMAGE=...                # push the container image
+
+# The namespace must allow privileged pods (Pod Security Admission)
+kubectl create namespace nri-cpuset-partition-system
+kubectl label ns nri-cpuset-partition-system pod-security.kubernetes.io/enforce=privileged
+
+helm install nri-cpuset-partition ./helm/nri-cpuset-partition \
+  -n nri-cpuset-partition-system \
+  --set configParameters.nriCpusetPartitionPlugin.dryRunMode=true
 ```
 
-Edit the image reference in `deploy/daemonset.yaml` first. The DaemonSet runs
-privileged and mounts `/sys/fs/cgroup` and `/var/run/nri` from the host.
+The chart in [helm/nri-cpuset-partition](./helm/nri-cpuset-partition/README.md)
+deploys the plugin as a DaemonSet. By default it pulls the image from
+`registry.opensuse.org/isv/suse/edge/factory/images/nri-cpuset-partition`, with
+the chart's `appVersion` as tag; to use your own image, set
+`images.nriCpusetPartitionPlugin.repository` and
+`images.nriCpusetPartitionPlugin.tag`. The DaemonSet runs privileged and mounts
+`/sys/fs/cgroup` and `/var/run/nri` from the host.
 
-**Start with `--dry-run`.** It logs every cgroup write it would make and
-performs none of them, which is enough to confirm the plugin sees the right
-containers and computes the right cpu sets on a given node.
+**Start with `--dry-run`** (the chart's `dryRunMode=true`, as above). It logs
+every cgroup write it would make and performs none of them, which is enough to
+confirm the plugin sees the right containers and computes the right cpu sets on
+a given node.
 
 ## Command-line parameters
 
@@ -358,7 +373,8 @@ cmd/                        entry point, flags, reconnect loop
 internal/cpuset/            cpu list parsing and set algebra
 internal/cgroup/            cgroup v2 paths and cpuset file access
 internal/partition/         NRI callbacks, state tracking, reconciliation
-deploy/                     DaemonSet and example pods (no Helm chart in this repo)
+helm/nri-cpuset-partition/  Helm chart deploying the plugin as a DaemonSet
+docs/                       design notes, systemd settings, sequence diagram
 ```
 
 The tests in `internal/partition` drive the plugin against a cgroup tree made

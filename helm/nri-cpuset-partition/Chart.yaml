@@ -1,8 +1,8 @@
 apiVersion: v2
 name: nri-cpuset-partition
-version: "0.2.0"
+version: "0.3.0"
 kubeVersion: '>= 1.33.0'
-appVersion: v0.2.0
+appVersion: v0.3.0
 description: Deploys the nri-cpuset-partition NRI plugin as a Daemonset
 type: application
 keywords:

@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="3530" viewBox="0 0 1900 3530">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 L3,5 Z" fill="#000"/></marker></defs>
+<rect width="1900" height="3530" fill="#fff"/>
+<rect x="60.0" y="38" width="903.0" height="3454" fill="none" stroke="#2a7fd4" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="511.5" y="30" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">kubelet</text>
+<rect x="975.0" y="38" width="900.0" height="3454" fill="none" stroke="#2a7fd4" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="1425.0" y="30" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">Container runtime (NRI socket /var/run/nri/nri.sock)</text>
+<line x1="190" y1="100" x2="190" y2="3430" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="570" y1="100" x2="570" y2="3430" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1100" y1="100" x2="1100" y2="3430" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1500" y1="100" x2="1500" y2="3430" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="20" y1="150" x2="1880" y2="150" stroke="#888" stroke-width="1" stroke-dasharray="2,4"/>
+<text x="30" y="168" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#444" text-anchor="start">Kubelet start-up: CPU Manager state before the pod arrives</text>
+<rect x="563" y="176" width="14" height="86" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M577,184 H602 V254 H579" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="612" y="198.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">1. Initial shared pool ("strict-cpu-reservation"</text>
+<text x="612" y="215.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">    enabled) = all cpus online at kubelet start-up</text>
+<text x="612" y="232.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">    time (0-15) - reservedSystemCPUs (0-1)</text>
+<text x="612" y="249.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">    - exclusively assigned cpus (-)   = 2-15</text>
+<line x1="20" y1="288" x2="1880" y2="288" stroke="#888" stroke-width="1" stroke-dasharray="2,4"/>
+<text x="30" y="306" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#444" text-anchor="start">Plugin start-up (and every reconnection to containerd)</text>
+<line x1="1493" y1="333" x2="1107" y2="333" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1300.0" y="327" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">2. RegisterPlugin (NRI)</text>
+<line x1="1107" y1="374" x2="1493" y2="374" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1300.0" y="368" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">3. Configure (NRI): optional plugin config, event subscription</text>
+<line x1="1107" y1="415" x2="1493" y2="415" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1300.0" y="409" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">4. Synchronize (NRI): pods, containers already on the node</text>
+<rect x="1493" y="437" width="14" height="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1507,445 H1532 V481 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1542" y="459.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">5. Adopt running containers, release stale</text>
+<text x="1542" y="476.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">    reservations and partitions, reconcile</text>
+<line x1="20" y1="515" x2="1880" y2="515" stroke="#888" stroke-width="1" stroke-dasharray="2,4"/>
+<text x="30" y="533" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#444" text-anchor="start">Annotated pod creation: Guaranteed pod with 3 containers (5500m cpu in total)</text>
+<rect x="90" y="547" width="680" height="116" fill="#fff8dc" stroke="#b8a46a" stroke-width="1"/>
+<text x="104" y="565" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">Pod: memory|cpu requests == limits in every container -&gt; Guaranteed QoS</text>
+<text x="104" y="582" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">annotations:</text>
+<text x="104" y="599" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">   cpuset-partition.nri.io/pod: root</text>
+<text x="104" y="616" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">   cpuset-partition.nri.io/container.app1: isolated</text>
+<text x="104" y="633" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">app1: cpu 3   |   app2: cpu 2   |   sidecar: cpu 500m</text>
+<text x="104" y="650" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">Node (e.g.): cpus 0-15 online, reservedSystemCPUs 0-1</text>
+<line x1="197" y1="700" x2="563" y2="700" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="380.0" y="694" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">6. Admit pod: Allocate(pod, app1 | app2 | sidecar)</text>
+<rect x="310" y="728" width="640.0" height="99" fill="#fff8dc" stroke="#b8a46a" stroke-width="1"/>
+<text x="324" y="746" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">Exclusive cpus are reserved now, during pod admission, not when the containers</text>
+<text x="324" y="763" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">are created: the static policy's Allocate() runs once per container while the pod</text>
+<text x="324" y="780" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">is admitted, and each call removes that container's exclusive cpus from the shared</text>
+<text x="324" y="797" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">pool (the CPU Manager's "default cpuset") at once. The pool is already 7-15 before</text>
+<text x="324" y="814" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">any container is created; steps 14, 23 and 32 only read back what admission recorded.</text>
+<rect x="563" y="845" width="14" height="69" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M577,853 H602 V906 H579" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="612" y="867.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">7. Allocate(app1): 3 cpus, integer -&gt; exclusive 2-4</text>
+<text x="612" y="884.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">    (recorded in cpu_manager_state).</text>
+<text x="612" y="901.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">    Shared pool = 0-15 - 0-1 - 2-4   = 5-15</text>
+<rect x="563" y="930" width="14" height="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M577,938 H602 V974 H579" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="612" y="952.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">8. Allocate(app2): 2 cpus, integer -&gt; exclusive 5-6</text>
+<text x="612" y="969.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">    Shared pool = 0-15 - 0-1 - 2-6   = 7-15</text>
+<rect x="563" y="998" width="14" height="69" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M577,1006 H602 V1059 H579" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="612" y="1020.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">9. Allocate(sidecar): 500m, fractional -&gt; no</text>
+<text x="612" y="1037.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">    exclusive cpus, runs in the shared pool.</text>
+<text x="612" y="1054.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">    Shared pool unchanged   = 7-15</text>
+<line x1="563" y1="1102" x2="197" y2="1102" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<text x="380.0" y="1096" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">10. admitted</text>
+<rect x="183" y="1124" width="14" height="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M197,1132 H222 V1168 H199" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="232" y="1146.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">11. Create the pod cgroup</text>
+<text x="232" y="1163.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">    kubepods.slice/kubepods-pod&lt;uid&gt;.slice</text>
+<line x1="197" y1="1211" x2="1093" y2="1211" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="645.0" y="1205" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">12. RunPodSandbox (CRI)</text>
+<line x1="20" y1="1243" x2="1880" y2="1243" stroke="#888" stroke-width="1" stroke-dasharray="2,4"/>
+<text x="30" y="1261" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#444" text-anchor="start">Container app1: 3 cpus, container annotation -&gt; isolated</text>
+<line x1="197" y1="1288" x2="563" y2="1288" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="380.0" y="1282" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">13. PreCreateContainer(app1): cpuset?</text>
+<line x1="563" y1="1346" x2="197" y2="1346" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<text x="380.0" y="1323" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">14. cpuset.cpus = 2-4 (exclusively assigned)</text>
+<text x="380.0" y="1340" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">granted at admission</text>
+<line x1="197" y1="1404" x2="1093" y2="1404" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="645.0" y="1381" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">15. CreateContainer(app1) (CRI)</text>
+<text x="645.0" y="1398" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">linux.resources.cpuset_cpus = 2-4</text>
+<line x1="1107" y1="1445" x2="1493" y2="1445" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1300.0" y="1439" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">16. PostCreateContainer(app1) (NRI)</text>
+<rect x="1493" y="1467" width="14" height="137" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1507,1475 H1532 V1596 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1542" y="1489.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">17. In scope: Guaranteed pod slice, 3 cpus</text>
+<text x="1542" y="1506.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      requested, cpuset 2-4 holds 3 cpus;</text>
+<text x="1542" y="1523.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      container.app1 annotation -&gt; isolated.</text>
+<text x="1542" y="1540.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      Reserve on the ancestors, parents first:</text>
+<text x="1542" y="1557.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      kubepods.slice  cpuset.cpus.exclusive += 2-4</text>
+<text x="1542" y="1574.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      pod slice        cpuset.cpus.exclusive  = 2-4</text>
+<text x="1542" y="1591.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      (app1 cgroup not there yet: deferred)</text>
+<line x1="197" y1="1639" x2="1093" y2="1639" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="645.0" y="1633" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">18. StartContainer(app1) (CRI)</text>
+<rect x="1093" y="1661" width="14" height="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1107,1669 H1132 V1705 H1109" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1142" y="1683.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">19. runc creates app1's cri-containerd-&lt;id&gt;.scope</text>
+<text x="1142" y="1700.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      (cpuset.cpus = 2-4) and starts the task</text>
+<line x1="1107" y1="1748" x2="1493" y2="1748" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1300.0" y="1742" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">20. PostStartContainer(app1) (NRI)</text>
+<rect x="1493" y="1770" width="14" height="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1507,1778 H1532 V1814 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1542" y="1792.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">21. app1 scope: cpuset.cpus.partition = isolated,</text>
+<text x="1542" y="1809.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      read back: "isolated" (not "invalid")</text>
+<line x1="20" y1="1848" x2="1880" y2="1848" stroke="#888" stroke-width="1" stroke-dasharray="2,4"/>
+<text x="30" y="1866" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#444" text-anchor="start">Container app2: 2 cpus, no container annotation -&gt; pod annotation -&gt; root</text>
+<line x1="197" y1="1893" x2="563" y2="1893" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="380.0" y="1887" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">22. PreCreateContainer(app2): cpuset?</text>
+<line x1="563" y1="1951" x2="197" y2="1951" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<text x="380.0" y="1928" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">23. cpuset.cpus = 5-6 (exclusively assigned)</text>
+<text x="380.0" y="1945" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">granted at admission</text>
+<line x1="197" y1="2009" x2="1093" y2="2009" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="645.0" y="1986" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">24. CreateContainer(app2) (CRI)</text>
+<text x="645.0" y="2003" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">linux.resources.cpuset_cpus = 5-6</text>
+<line x1="1107" y1="2050" x2="1493" y2="2050" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1300.0" y="2044" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">25. PostCreateContainer(app2) (NRI)</text>
+<rect x="1493" y="2072" width="14" height="137" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1507,2080 H1532 V2201 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1542" y="2094.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">26. In scope: 2 cpus requested, cpuset 5-6;</text>
+<text x="1542" y="2111.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      no container.app2 annotation, so the</text>
+<text x="1542" y="2128.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      pod annotation applies -&gt; root.</text>
+<text x="1542" y="2145.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      Reserve on the ancestors, parents first:</text>
+<text x="1542" y="2162.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      kubepods.slice  cpuset.cpus.exclusive += 5-6</text>
+<text x="1542" y="2179.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      pod slice        cpuset.cpus.exclusive  = 2-6</text>
+<text x="1542" y="2196.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      (union of app1 and app2)</text>
+<line x1="197" y1="2244" x2="1093" y2="2244" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="645.0" y="2238" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">27. StartContainer(app2) (CRI)</text>
+<rect x="1093" y="2266" width="14" height="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1107,2274 H1132 V2310 H1109" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1142" y="2288.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">28. runc creates app2's cri-containerd-&lt;id&gt;.scope</text>
+<text x="1142" y="2305.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      (cpuset.cpus = 5-6) and starts the task</text>
+<line x1="1107" y1="2353" x2="1493" y2="2353" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1300.0" y="2347" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">29. PostStartContainer(app2) (NRI)</text>
+<rect x="1493" y="2375" width="14" height="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1507,2383 H1532 V2419 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1542" y="2397.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">30. app2 scope: cpuset.cpus.partition = root,</text>
+<text x="1542" y="2414.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      read back: "root" (not "invalid")</text>
+<line x1="20" y1="2453" x2="1880" y2="2453" stroke="#888" stroke-width="1" stroke-dasharray="2,4"/>
+<text x="30" y="2471" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#444" text-anchor="start">Container sidecar: 500m, no container annotation -&gt; pod annotation -&gt; root</text>
+<line x1="197" y1="2498" x2="563" y2="2498" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="380.0" y="2492" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">31. PreCreateContainer(sidecar): cpuset?</text>
+<line x1="563" y1="2556" x2="197" y2="2556" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<text x="380.0" y="2533" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">32. cpuset.cpus = 7-15 (shared pool)</text>
+<text x="380.0" y="2550" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">as left by admission</text>
+<line x1="197" y1="2614" x2="1093" y2="2614" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="645.0" y="2591" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">33. CreateContainer(sidecar) (CRI)</text>
+<text x="645.0" y="2608" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">linux.resources.cpuset_cpus = 7-15</text>
+<line x1="1107" y1="2655" x2="1493" y2="2655" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1300.0" y="2649" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">34. PostCreateContainer(sidecar) (NRI)</text>
+<rect x="1493" y="2677" width="14" height="103" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1507,2685 H1532 V2772 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1542" y="2699.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">35. Out of scope: fractional cpu request, so no</text>
+<text x="1542" y="2716.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      exclusive cpus. The pod annotation (root)</text>
+<text x="1542" y="2733.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      reaches it, so it is logged as WARN</text>
+<text x="1542" y="2750.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      "partition request refused". Nothing written.</text>
+<text x="1542" y="2767.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      (container.sidecar: member avoids the WARN)</text>
+<line x1="197" y1="2815" x2="1093" y2="2815" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="645.0" y="2809" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">36. StartContainer(sidecar) (CRI)</text>
+<rect x="1093" y="2837" width="14" height="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1107,2845 H1132 V2881 H1109" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1142" y="2859.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">37. runc creates sidecar's cri-containerd-&lt;id&gt;.scope</text>
+<text x="1142" y="2876.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      (cpuset.cpus = 7-15) and starts the task</text>
+<line x1="1107" y1="2924" x2="1493" y2="2924" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1300.0" y="2918" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">38. PostStartContainer(sidecar) (NRI)</text>
+<rect x="1493" y="2946" width="14" height="42" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1507,2954 H1532 V2980 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1542" y="2972.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">39. Same evaluation as 35: WARN, nothing written</text>
+<rect x="1000" y="3010" width="700" height="65" fill="#fff8dc" stroke="#b8a46a" stroke-width="1"/>
+<text x="1014" y="3028" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">2-4: isolated partition (own scheduling domain, no load balancing)</text>
+<text x="1014" y="3045" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">5-6: root partition (own scheduling domain, load balancing between 5 and 6)</text>
+<text x="1014" y="3062" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">Both leave the effective cpuset of kubepods.slice; sidecar keeps sharing 7-15</text>
+<line x1="577" y1="3167" x2="1093" y2="3167" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="835.0" y="3144" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">40. reconcileState: UpdateContainerResources</text>
+<text x="835.0" y="3161" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">(containers whose cpuset changed, e.g. the shared pool)</text>
+<line x1="1107" y1="3208" x2="1493" y2="3208" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1300.0" y="3202" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">41. UpdateContainer / PostUpdateContainer (NRI)</text>
+<rect x="1493" y="3230" width="14" height="69" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1507,3238 H1532 V3291 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1542" y="3252.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">42. sidecar: out of scope again (WARN again).</text>
+<text x="1542" y="3269.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      app1 / app2: dismantle the partition before</text>
+<text x="1542" y="3286.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      the update, rebuild it after</text>
+<rect x="1493" y="3315" width="14" height="69" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1507,3323 H1532 V3376 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1542" y="3337.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">43. Resync (--resync-period): partition</text>
+<text x="1542" y="3354.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      invalid or back to member, or cpuset</text>
+<text x="1542" y="3371.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      changed? Repair it</text>
+<rect x="40" y="3101" width="1820" height="303" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M40,3101 H226 V3115 L216,3125 H40 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="50" y="3118" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#000" text-anchor="start">loop  [every 10 s]</text>
+<rect x="75.0" y="50" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="190" y="80.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">kubelet</text>
+<rect x="75.0" y="3430" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="190" y="3460.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">kubelet</text>
+<rect x="455.0" y="50" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="570" y="71.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">CPU Manager</text>
+<text x="570" y="89.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">(static, strict-cpu-reservation)</text>
+<rect x="455.0" y="3430" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="570" y="3451.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">CPU Manager</text>
+<text x="570" y="3469.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">(static, strict-cpu-reservation)</text>
+<rect x="985.0" y="50" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="1100" y="71.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">containerd</text>
+<text x="1100" y="89.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">(CRI + NRI)</text>
+<rect x="985.0" y="3430" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="1100" y="3451.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">containerd</text>
+<text x="1100" y="3469.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">(CRI + NRI)</text>
+<rect x="1385.0" y="50" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="1500" y="71.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">cpuset-partition</text>
+<text x="1500" y="89.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">NRI plugin</text>
+<rect x="1385.0" y="3430" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="1500" y="3451.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">cpuset-partition</text>
+<text x="1500" y="3469.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">NRI plugin</text>
+</svg>

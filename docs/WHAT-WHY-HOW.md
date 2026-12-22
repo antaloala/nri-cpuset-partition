@@ -14,14 +14,14 @@
 
 We need a non-negligible number of Housekeeping (HK) cores to handle network-related interrupts.
 
-> **IMPORTANT:** this does **not** apply to DPDK workloads, as these workloads poll the NIC RX queues
-> directly and therefore avoid IRQ handling.
+> **IMPORTANT:** this does **not** apply the same to DPDK workloads, as these workloads poll the NIC RX queues
+> directly and therefore avoid NIC IRQs handling.
 > The number of HK cores required from DPDK-based workloads is then much lower than what is required from non-DPDK networking workloads
 
 - When using RSS to distribute/load balance the IRQ/MSI-X vectors (each RX queue has its own
-  MSI-X vector), several HK cores are needed to manage those IRQs/MSI-Xs.
-- ... but having many network-intensive workloads to run also requires enough, properly isolated,
-cores to exclusively assign to those workloads ...
+  MSI-X vector), several HK cores are needed to distribute those IRQs/MSI-Xs.
+- ... but note that having many network-intensive workloads to run also requires having enough, properly isolated,
+cores to exclusively assign to those network-intensive workloads ...
 
 ### B.2 The `static` CPU Manager policy
 
@@ -33,36 +33,35 @@ assigned cores. The two conditions required by the `static` policy are:
 
 > **IMPORTANT:** all this **also** applies to DPDK workloads.
 
-- The `static` policy removes the `reservedSystemCPUs` cores (set in the kubelet config) from
-  being exclusively assigned to containers that meet the two aforementioned conditions.
-- The `static` policy does **not** remove the `reservedSystemCPUs` cores from the *shared pool*,
+- The `static` policy excludes the cores defined in `reservedSystemCPUs` (set in the `kubelet` configuration) from exclusive allocation to containers that meet the two conditions mentioned above.
+- But the `static` policy does **not** remove the `reservedSystemCPUs` cores from the *shared pool*,
   so those cores can still run tasks triggered from pods' containers that do not fulfil
-  (1) **and** (2) above.
-- Ensuring that operating system daemons and Kubernetes daemons are restricted to the cores
-defined in `reservedSystemCPUs` is not something that Kubernetes manages; it is handled
-outside of Kubernetes.
+  (1) and (2) above !!!
+- Additionally: ensuring that operating system daemons and Kubernetes daemons are restricted to the cores
+defined in `reservedSystemCPUs` is not something that Kubernetes manages; it is to be handled
+outside of Kubernetes (see [systemd-settings.md](./systemd-settings.md)).
 
 ### B.3 `strict-cpu-reservation`
 
-We also plan to enable `strict-cpu-reservation` CPU Manager Policy option to ensure that
-the cores reserved for the operating system and Kubernetes daemons are not used to run
-any pod workloads.
+We want to enable `strict-cpu-reservation` to ensure that
+the cores reserved for the operating system and Kubernetes daemons (i.e., cores listed in `reservedSystemCPUs`) are not used to run
+any pods' containers' workloads.
 
 > **IMPORTANT:** all this **also** applies to DPDK workloads.
 
 - As said above, the `static` policy does **not** remove the `reservedSystemCPUs` cores from the
   shared pool; `strict-cpu-reservation` does, resulting in all pods' containers' cgroups having
-  those cores removed from their `cpuset.cpus` (except for the pod sandbox — `pause` — container,
-  which does not consume CPU cycles anyway).
-- A most tasks triggered from pods' containers do not invoke (directly or indirectly) the
+  those cores removed from their `cpuset.cpus` (except for the pod sandbox — i.e., `pause` container,
+  which does not consume CPU cycles anyway —).
+- As most of the tasks triggered from pods' containers do not invoke (directly or indirectly) the
   `sched_setaffinity()` syscall: we therefore **should not** set the `domain` flag in the
-  `isolcpus` kernel argument when also enabling the `strict-cpu-reservation`
-  `cpuManagerPolicyOption` on the kubelet side: doing so would restrict all tasks triggered from
-  non self-pinning-capable workloads to the first isolated core, overloading that core (as already
-  experienced in several test).
+  `isolcpus` kernel argument when also enabling `strict-cpu-reservation`
+  policy option on the kubelet side: doing so would restrict all tasks triggered from
+  non self-pinning-capable workloads to the first isolated core (i.e., where `runc` is triggered), overloading that core, as already
+  experienced in several test runs.
 - Removing an isolated core from the SMP balancing and scheduling algorithm should be done
   (a) dynamically, (b) only for those cores exclusively assigned to pods' containers by the
-  `static` policy of the kubelet CPU Manager and (c) when explictly requested for a given pod's
+  `static` policy of the kubelet CPU Manager and (c) when explicitly requested for a given pod's
   container. This is done with:
 
   ```sh
@@ -84,6 +83,32 @@ any pod workloads.
   This error happens because the container cgroup's `cpuset.cpus.exclusive` cores (that
   is, the range implicitly covered by `cpuset.cpus` when `cpuset.cpus.exclusive` is left empty)
   is not equal to, nor a subset of, the ancestor cgroup's `cpuset.cpus.exclusive.effective`.
+
+### B.4 `reservedSystemCPUs` and the HK cores must be the same set
+
+The cores listed in `reservedSystemCPUs` and the HK cores (those outside the `isolcpus` range)
+are two different things, set at two different levels:
+
+- `reservedSystemCPUs` is a kubelet setting: it tells the CPU Manager which cores it must not
+  give to pods' containers.
+- The HK cores are an OS-level choice: they are the cores left out of the `isolcpus` kernel
+  argument, where the network IRQs (see B.1) and the OS and Kubernetes daemons run.
+
+Nothing forces them to match, but in practice they have to be the same set (1:1). The CPU Manager
+`static` policy offers no way to say that a core may be part of the shared pool but must never be
+exclusively assigned, or the other way round. `reservedSystemCPUs` is the only setting it has,
+and with `strict-cpu-reservation` enabled it keeps those cores away from all pods' containers:
+
+- **Every HK core must be in `reservedSystemCPUs`.** A HK core left out of it can be exclusively
+  assigned to a Guaranteed QoS pod's container, which then competes with the network IRQs on
+  that core. The CPU Manager allocates the lowest-numbered cores first, so HK cores (usually the
+  first ones) would be among the first cores to be handed out.
+- **Every core in `reservedSystemCPUs` must be a HK core.** With `strict-cpu-reservation`, a
+  reserved core runs no pods' containers at all, neither from the shared pool nor exclusively
+  assigned. An isolated core listed in `reservedSystemCPUs` would then stay unused.
+
+As a consequence, the shared pool is made only of isolated cores: the ones not exclusively
+assigned to any pod's container at a given time.
 
 ## [C]. Proposed solution
 
@@ -124,14 +149,15 @@ cpuset-partition.nri.io/container.<container_name>: <annotation_value>
 
 - **NOTE (1):** if this annotation is set on a pod that is not Guaranteed QoS, or refers to a
   container (in a Guaranteed QoS pod) that does not request an integer amount of CPU — and so is
-  not exclusively assigned a set of cores by the CPU Manager — it is ignored by the plugin.
+  not exclusively assigned a set of cores by the CPU Manager — it is ignored by the plugin
+  (nothing is written) and logged as a warning (`partition request refused`).
 - **NOTE (2):** if both the pod and the container annotation forms are present in a Guaranteed QoS
   pod, the container annotation value takes precedence for the indicated container. The pod
   annotation value is still used for all the other containers in that pod that ask for an integer
   amount of CPU (and so are exclusively assigned a set of cores by the CPU Manager "static" policy)
   but are missing "their" `cpuset-partition.nri.io/container.<container_name>` annotation.
 
-Supported annotation values (see "Partions roots (V2)" chaper in <https://kernel-internals.org/sched/cpuset/>):
+Supported annotation values (see "Partition roots (V2)" chapter in <https://kernel-internals.org/sched/cpuset/>):
 
 | Value | Meaning |
 | --- | --- |
@@ -140,9 +166,25 @@ Supported annotation values (see "Partions roots (V2)" chaper in <https://kernel
 | `isolated` | Like `root`, but also disables load balancing within the partition. |
 
 Any other value is ignored by the plugin, which then assumes the default `member` value for that
-annotation.
+annotation and logs a warning (`partition request refused`, with the unsupported value).
 
-### C.3 Thread safety and lifecycle handling
+### C.3 Example: creating an annotated pod
+
+The sequence diagram below follows a Guaranteed QoS pod with three containers through admission
+and creation, on a node with the CPU Manager `static` policy and `strict-cpu-reservation`
+enabled:
+
+- `app1` asks for 3 cpus and carries its own container annotation: `isolated`.
+- `app2` asks for 2 cpus and has no container annotation, so it takes the pod annotation: `root`.
+- `sidecar` asks for 500m: it gets no exclusive cpus, so it gets no partition either (NOTE (1)).
+
+It shows when the CPU Manager reserves the exclusive cpus (at pod admission), the order in which
+the plugin writes the ancestors' `cpuset.cpus.exclusive` and the containers'
+`cpuset.cpus.partition`, and the periodic reconcile and resync that keep the partitions in place.
+
+![Annotated pod creation sequence](./annotated-pod-creation-sequence.svg)
+
+### C.4 Thread safety and lifecycle handling
 
 The plugin must be thread-safe and must correctly handle the lifecycle of pods' containers when
 updating the ancestors' `cpuset.cpus.exclusive` value, taking special care in the following
@@ -164,7 +206,7 @@ cases:
 > **In general:** updates to the ancestors' cgroups' `cpuset.cpus.exclusive` must be done
 > atomically, to avoid one update overriding other concurrent updates.
 
-### C.4 Deployment
+### C.5 Deployment
 
 The plugin is to be deployed as a **DaemonSet** in a Kubernetes cluster (RKE2-based, using
 containerd > 2.0 as the container runtime).

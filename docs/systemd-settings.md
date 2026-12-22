@@ -1,7 +1,7 @@
-# systemd settings for CPU isolation
+# Systemd settings for CPU isolation
 
-Kubernetes does not keep operating system daemons off the isolated cores (see section B.2 of
-[WHAT-WHY-HOW.md](./WHAT-WHY-HOW.md)). This has to be done on the systemd side.
+Kubernetes does not keep operating system daemons out of the shared pool or the range of cores assigned exclusively to certain pods' containers (see
+[section B.2 "The static CPU Manager policy" of WHAT-WHY-HOW.md](./WHAT-WHY-HOW.md#b2-the-static-cpu-manager-policy)). This has to be done on the systemd side.
 
 The examples below assume kubelet's `reservedSystemCPUs: 0-9`, i.e. cores `0-9` are the
 Housekeeping (HK) cores and `10-39` are the isolated ones. Adapt the core list to your node.
@@ -24,12 +24,12 @@ for s in system.slice user.slice machine.slice; do \
   mkdir -p /etc/systemd/system/$s.d; \
   printf '[Slice]\nAllowedCPUs=0-9\n' > /etc/systemd/system/$s.d/50-housekeeping.conf ;\
 done
-# Following command not needed as we are finishing with a reboot (see section 5):
+# Following command not needed if/when finishing with a node reboot (see section 5):
 #
 # $ systemctl daemon-reload
 ```
 
-`kubepods.slice` is deliberately left out: kubelet manages the cpusets below it, and the plugin
+`kubepods.slice` is deliberately left out: kubelet manages the cpusets below it, and the cpuset-partition NRI plugin
 needs the isolated cores to be available there.
 
 `machine.slice` only has a cgroup while a VM or container is running in it, so it may be missing
@@ -40,7 +40,7 @@ from `/sys/fs/cgroup`. The drop-in is harmless until then.
 ```sh
 mkdir -p /etc/systemd/system/init.scope.d; \
   printf '[Scope]\nAllowedCPUs=0-9\n' > /etc/systemd/system/init.scope.d/50-housekeeping.conf
-# Following command not needed as we are finishing with a reboot (see section 5):
+# Following command not needed if/when finishing with a node reboot (see section 5):
 #
 # $ systemctl daemon-reload
 ```
@@ -53,7 +53,7 @@ mkdir -p /etc/systemd/system/init.scope.d; \
 ```sh
 mkdir -p /etc/systemd/system.conf.d
 printf '[Manager]\nCPUAffinity=0-9\n' > /etc/systemd/system.conf.d/50-cpuaffinity.conf
-# Following command not needed as we are finishing with a reboot (see section 5):
+# Following command not needed if/when finishing with a node reboot (see section 5):
 #
 # $ systemctl daemon-reexec
 ```
@@ -67,6 +67,7 @@ kubelet refuses to start if the CPU Manager settings no longer match the ones sa
 `/var/lib/kubelet/cpu_manager_state`. Remove that file before rebooting:
 
 ```sh
+# Assuming the k8s cluster is based on SUSE/Rancher RKE2 distribution.
 systemctl stop rke2-server   # or rke2-agent
 rm /var/lib/kubelet/cpu_manager_state
 ```
@@ -74,8 +75,8 @@ rm /var/lib/kubelet/cpu_manager_state
 ## 5. Reboot
 
 ```sh
-# We are working in a SUSE Linux Micro 6.2 server
-transactional-update grub.cfg   # only if the kernel command line was edited (/etc/default/grub)
+# Assuming an (immutable) SUSE Linux Micro 6.2 server
+transactional-update grub.cfg   # OPTIONAL, only in case the kernel command line was edited (i.e., applied changes on "/etc/default/grub")
 
 reboot
 ```
