@@ -82,7 +82,7 @@ $ kubectl -n nri-cpuset-partition-system logs -l app.kubernetes.io/name=nri-cpus
 Once satisfied, enable it for real:
 ```
 $ helm upgrade nri-cpuset-partition %%CHART_REPO%%/%%CHART_PREFIX%%nri-cpuset-partition \
-    --version <chart-version>
+    --version <chart-version> \
     -n nri-cpuset-partition-system  --create-namespace \
     --reuse-values \
     --set configParameters.nriCpusetPartitionPlugin.dryRunMode=false
