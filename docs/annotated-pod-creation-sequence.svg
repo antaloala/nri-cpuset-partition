@@ -186,8 +186,8 @@
 <text x="50" y="3118" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#000" text-anchor="start">loop  [kubelet cpuManagerReconcilePeriod, default 10 s]</text>
 <rect x="1000" y="3451" width="840" height="65" fill="#fff8dc" stroke="#b8a46a" stroke-width="1"/>
 <text x="1014" y="3469" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">The plugin's own loop, independent of kubelet: it repairs what never arrives as an NRI</text>
-<text x="1014" y="3486" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">event (partitions invalidated by the kernel or systemd, failed writes, pod cgroups gone</text>
-<text x="1014" y="3503" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">without a stop event).</text>
+<text x="1014" y="3486" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">event (partitions invalidated by the kernel, failed writes, pod cgroups gone without</text>
+<text x="1014" y="3503" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">a stop event).</text>
 <rect x="1493" y="3534" width="14" height="86" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <path d="M1507,3542 H1532 V3612 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
 <text x="1542" y="3556.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">43. Resync: partition invalid or back to member,</text>

@@ -11,7 +11,8 @@ The settings are:
 1. All slices are limited to the HK cores (`AllowedCPUs=0-9`), except `kubepods.slice`.
 2. The same for the init (PID 1) process (`init.scope`).
 3. `CPUAffinity=0-9` is set as the default for all service units.
-4. kubelet's CPU Manager state is reset, to avoid "config change" errors after the reboot.
+4. Only if kubelet's CPU Manager settings change at the same time: kubelet's CPU Manager state is
+   reset, so that kubelet starts after the reboot (see section 4).
 
 The procedure finishes with a reboot (see section 5), so the `systemctl daemon-reload` /
 `systemctl daemon-reexec` commands are left commented out in each step. Run them only to apply a
@@ -47,7 +48,6 @@ mkdir -p /etc/systemd/system/init.scope.d; \
 
 > **IMPORTANT:** `init.scope` is a scope unit, not a slice, so the section **must** be `[Scope]`.
 
-
 ## 3. Set `CPUAffinity=0-9` as the default for all service units
 
 ```sh
@@ -58,13 +58,20 @@ printf '[Manager]\nCPUAffinity=0-9\n' > /etc/systemd/system.conf.d/50-cpuaffinit
 # $ systemctl daemon-reexec
 ```
 
-This sets the CPU affinity of PID 1 and, by inheritance, of every process systemd starts. It also
-covers processes that never end up in one of the slices above.
+This sets the CPU affinity of PID 1 and, by inheritance, of every process systemd starts, including
+kubelet and containerd (in `system.slice`).
+
+It does not confine pods to the HK cores: container processes in `kubepods.slice` don't keep this
+affinity, they end up with the cpus of their own cgroup (e.g. `10-39` for a container in the shared
+pool). The "Verifying" section below checks it.
 
 ## 4. Reset kubelet's CPU Manager state
 
-kubelet refuses to start if the CPU Manager settings no longer match the ones saved in
-`/var/lib/kubelet/cpu_manager_state`. Remove that file before rebooting:
+The systemd settings above don't require this step. It is only needed when kubelet's CPU Manager
+settings change in the same maintenance window: the policy (`cpuManagerPolicy`), its options
+(`cpuManagerPolicyOptions`, e.g. enabling `strict-cpu-reservation`) or `reservedSystemCPUs`. kubelet
+then refuses to start, because those settings no longer match the state saved in
+`/var/lib/kubelet/cpu_manager_state`. In that case, remove that file before rebooting:
 
 ```sh
 # Assuming the k8s cluster is based on SUSE/Rancher RKE2 distribution.
@@ -81,13 +88,39 @@ transactional-update grub.cfg   # OPTIONAL, only in case the kernel command line
 reboot
 ```
 
+## Not covered here: the kernel command line
+
+systemd only places the processes it starts. Kernel threads, IRQs and the timer tick never go
+through its cpusets, so systemd alone doesn't isolate the cores. That is done with kernel arguments,
+set separately (they are why step 5 may need `transactional-update grub.cfg`). For example, for the
+cores above:
+
+```text
+isolcpus=nohz,managed_irq,10-39 nohz_full=10-39 rcu_nocbs=10-39 irqaffinity=0-9
+```
+
+Note there is no `domain` flag in `isolcpus` (see section B.3 of
+[WHAT-WHY-HOW.md](./WHAT-WHY-HOW.md#b3-strict-cpu-reservation)): the cpuset-partition NRI plugin
+removes the cores from load balancing per container instead.
+
 ## Verifying
 
 ```sh
 # Slices and init.scope must be limited to the HK cores (machine.slice may not exist).
-cat /sys/fs/cgroup/{system,user,machine}.slice/cpuset.cpus.effective   # 0-9
-cat /sys/fs/cgroup/init.scope/cpuset.cpus.effective                    # 0-9
-grep Cpus_allowed_list /proc/1/status                                  # 0-9
+cat /sys/fs/cgroup/{system,user,machine}.slice/cpuset.cpus.effective 2>/dev/null   # 0-9
+cat /sys/fs/cgroup/init.scope/cpuset.cpus.effective                                # 0-9
+systemctl show init.scope -p AllowedCPUs                                           # AllowedCPUs=0-9
+grep Cpus_allowed_list /proc/1/status                                              # 0-9
+
+# kubepods.slice must NOT be limited: cpuset.cpus empty, effective = all cpus
+# (minus the cpus of the partitions the plugin created, if any).
+cat /sys/fs/cgroup/kubepods.slice/cpuset.cpus             # (empty)
+cat /sys/fs/cgroup/kubepods.slice/cpuset.cpus.effective   # e.g. 0-39
+
+# Container processes must not keep the 0-9 affinity: it must match their cgroup's cpus.
+p=$(pgrep -x sleep | head -1)   # any process running in a pod
+grep Cpus_allowed_list /proc/$p/status
+cat /sys/fs/cgroup$(cut -d: -f3 /proc/$p/cgroup)/cpuset.cpus.effective
 
 # No drop-in must have been ignored.
 journalctl -b | grep -i "unknown section"

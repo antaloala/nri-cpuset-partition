@@ -198,8 +198,6 @@ Two independent periodic loops are involved, and they happen to share the same
 - **The plugin's own resync loop** (`--resync-period`), independent of kubelet.
   It repairs what never arrives as an NRI event:
   - partitions the kernel marked `invalid`, or that went back to `member`;
-  - ancestors' `cpuset.cpus.exclusive` reset outside the plugin, e.g. by a
-    `systemctl daemon-reload` (see [Operational hazards](#operational-hazards));
   - writes that failed earlier, e.g. a partition rejected while a sibling pod
     slice still held its cpus, or a container cgroup not created yet at
     `PostStartContainer`;
@@ -356,18 +354,27 @@ ps -eL -o pid,ppid,lwp,nlwp,psr,cgroup,comm | grep <container-id>
 
 ## Operational hazards
 
-- **The shared pool can be squeezed to nothing.** Every cpu an isolated
-  partition claims leaves `kubepods.slice`'s effective cpuset. With
-  `reservedSystemCPUs` covering all housekeeping cores, the shared pool *is*
-  the isolated range, so partitioning all of it leaves Burstable and BestEffort
-  pods, including this plugin, with no cpus. Keep at least one core of the
-  shared pool unpartitioned.
+- **The shared pool can be squeezed to nothing with `strict-cpu-reservation`.**
+  With that CPU Manager policy option enabled, the shared pool comprises all online
+  cpus (at the time the kubelet was started) "minus" `reservedSystemCPUs` "minus"
+  the exclusively assigned cpus: the reserved cpus no longer back it, so the more
+  cpus the CPU Manager "static" policy assigns exclusively, the smaller it gets,
+  down to none. (Without the `strict-cpu-reservation` option the `reservedSystemCPUs`
+  cpus stay in the shared pool, which is why the `static` policy requires a non-zero
+  cpu reservation.) The plugin does not shrink it further: it only partitions cpus
+  that are already exclusively assigned, hence already out of the shared pool.
+
+  The scheduler keeps the shared pool at least as large as the cpu requests of
+  the pods running in it (Burstable pods, Guaranteed pods with a fractional cpu
+  request), and the pool is always whole number of cpus. So it can only reach zero
+  when none of those pods requests any cpu: BestEffort pods, or Burstable pods
+  that set requests or limits for memory only. This plugin requests `50m` cpu
+  (Helm chart default), so on a node where it runs, the shared pool keeps at least
+  one cpu; it can still shrink to that single cpu, shared by everything that is
+  not exclusively assigned.
 - **The plugin runs in that same shared pool.** On a node where the shared
   pool is made of isolated cores, the plugin itself adds (very little) noise to
   them. It is idle between container events.
-- **`systemctl daemon-reload` can reset the reservations** on slices systemd
-  manages, including `kubepods.slice`. The resync puts them back within one
-  period.
 - **`cpuset.cpus.exclusive` cannot overlap between siblings.** If a write
   fails with `EINVAL`, look for another pod slice still holding the cpu.
 
