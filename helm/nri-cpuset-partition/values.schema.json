@@ -1,0 +1,184 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "nri-cpuset-partition Helm chart values",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "global": {
+      "description": "Set by Helm when the chart is used as a subchart.",
+      "type": "object"
+    },
+    "images": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nriCpusetPartitionPlugin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository"
+          ],
+          "properties": {
+            "repository": {
+              "description": "Plugin image repository.",
+              "type": "string",
+              "minLength": 1
+            },
+            "tag": {
+              "description": "Plugin image tag. Empty: the chart's appVersion.",
+              "type": "string"
+            },
+            "pullPolicy": {
+              "type": "string",
+              "enum": [
+                "Always",
+                "IfNotPresent",
+                "Never"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "imagePullSecrets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "nameOverride": {
+      "type": "string"
+    },
+    "fullnameOverride": {
+      "type": "string"
+    },
+    "configParameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nriCpusetPartitionPlugin": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pluginName": {
+              "description": "Name the plugin registers with in NRI (--plugin-name).",
+              "type": "string",
+              "minLength": 1
+            },
+            "pluginIndex": {
+              "description": "NRI plugin index, 0-99 (--plugin-index, rendered with two digits).",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99
+            },
+            "resyncPeriod": {
+              "description": "Go duration, e.g. 10s or 1m30s; 0 disables the resync (--resync-period).",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+)$"
+                },
+                {
+                  "type": "integer",
+                  "const": 0
+                }
+              ]
+            },
+            "logLevel": {
+              "description": "--log-level.",
+              "type": "string",
+              "enum": [
+                "debug",
+                "info",
+                "warn",
+                "error"
+              ]
+            },
+            "partitionValueForNonAnnotatedPod": {
+              "description": "cpuset.cpus.partition value for the containers with exclusive cpus of pods carrying no cpuset-partition.suse.com annotation (--partition-value-for-non-annotated-pod). Empty: member.",
+              "type": "string",
+              "enum": [
+                "",
+                "member",
+                "root",
+                "isolated"
+              ]
+            },
+            "kubepodsCgroup": {
+              "description": "kubelet's pod cgroup tree below /sys/fs/cgroup (--kubepods-cgroup): kubepods.slice (systemd driver) or kubepods (cgroupfs driver). Empty: kubepods.slice.",
+              "type": "string",
+              "pattern": "^([^/].*)?$",
+              "not": {
+                "pattern": "\\.\\."
+              }
+            },
+            "dryRunMode": {
+              "description": "Log the cgroup writes instead of performing them (--dry-run).",
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nriCpusetPartitionPlugin": {
+          "description": "Kubernetes resource requirements of the plugin container.",
+          "type": "object"
+        }
+      }
+    },
+    "prioritySettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nriCpusetPartitionPlugin": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "priorityClassName": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "nodeSelectors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nriCpusetPartitionPlugin": {
+          "description": "Node selector of the plugin pods.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tolerations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nriCpusetPartitionPlugin": {
+          "description": "Tolerations of the plugin pods.",
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

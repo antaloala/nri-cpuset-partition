@@ -109,6 +109,10 @@ it.
 In order to tailor the deployment of the plugin to your cluster needs, the following Chart parameters are
 available.
 
+The values are checked against the chart's `values.schema.json` before anything is rendered: `helm install`,
+`helm upgrade`, `helm template` and `helm lint` reject a misspelled key, a wrong type (e.g. `dryRunMode: "yes"`)
+or a value out of range (e.g. `pluginIndex: 100`), naming the offending value.
+
 | Name | Type | Default | description |
 | ---- | ---- | ------- | ----------- |
 | `imagePullSecrets` | list | `[]` | An optional list of references to secrets to use for pulling the plugin image |
