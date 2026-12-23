@@ -14,10 +14,10 @@ import (
 // The annotation this plugin reacts to, in its pod-wide and per-container
 // forms, e.g.
 //
-//	cpuset-partition.nri.io/pod: isolated
-//	cpuset-partition.nri.io/container.dpdk-app: isolated
+//	cpuset-partition.suse.com/pod: isolated
+//	cpuset-partition.suse.com/container.dpdk-app: isolated
 const (
-	AnnotationDomain    = "cpuset-partition.nri.io"
+	AnnotationDomain    = "cpuset-partition.suse.com"
 	AnnotationPod       = AnnotationDomain + "/pod"
 	AnnotationCtrPrefix = AnnotationDomain + "/container."
 	qosClassGuaranteed  = "Guaranteed"
@@ -112,7 +112,7 @@ func (p *podState) reserved() cpuset.CPUSet {
 // the container untouched.
 //
 // nonAnnotatedPodMode (the --partition-value-for-non-annotated-pod flag) only
-// applies when the pod carries no cpuset-partition.nri.io annotation at all.
+// applies when the pod carries no cpuset-partition.suse.com annotation at all.
 // In a pod that has some, a container none of them covers gets "member": the
 // pod's author decided which containers get a partition. A typo in a value
 // also degrades to "member", so a mistyped opt-out cannot turn into an
@@ -146,7 +146,7 @@ func partitionMode(pod *api.PodSandbox, ctr *api.Container, nonAnnotatedPodMode 
 }
 
 // hasPartitionAnnotations reports whether the pod carries any
-// cpuset-partition.nri.io annotation, for whichever container and with
+// cpuset-partition.suse.com annotation, for whichever container and with
 // whatever value, including a key the plugin does not recognise.
 func hasPartitionAnnotations(pod *api.PodSandbox) bool {
 	for key := range pod.GetAnnotations() {

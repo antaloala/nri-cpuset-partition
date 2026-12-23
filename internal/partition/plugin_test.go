@@ -736,7 +736,7 @@ func TestPartitionIsCreatedOnceTheCgroupExists(t *testing.T) {
 }
 
 // --partition-value-for-non-annotated-pod reaches the containers with
-// exclusive cpus of pods that carry no cpuset-partition.nri.io annotation at
+// exclusive cpus of pods that carry no cpuset-partition.suse.com annotation at
 // all, and nothing else: in a pod with any such annotation, even one only for
 // other containers, an uncovered container stays "member"; and out-of-scope
 // containers are neither partitioned nor reported as refused.

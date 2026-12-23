@@ -20,7 +20,7 @@ configParameters:
     logLevel: "info"
     # cpuset.cpus.partition value (member, root or isolated) for the containers
     # given exclusive cpus by the CPU Manager in pods that carry no
-    # cpuset-partition.nri.io annotation at all. "member" leaves them alone;
+    # cpuset-partition.suse.com annotation at all. "member" leaves them alone;
     # never used for a pod with any such annotation. Use "isolated" with care:
     # it reaches every non-annotated Guaranteed pod with integer cpus.
     partitionValueForNonAnnotatedPod: "member"

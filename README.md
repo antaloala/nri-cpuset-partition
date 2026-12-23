@@ -76,15 +76,15 @@ and why `root` value exists as the middle ground.
 ```yaml
 metadata:
   annotations:
-    cpuset-partition.nri.io/pod: isolated                        # pod-wide annotation
-    cpuset-partition.nri.io/container.<container_name>: root     # container-scoped annotation
+    cpuset-partition.suse.com/pod: isolated                        # pod-wide annotation
+    cpuset-partition.suse.com/container.<container_name>: root     # container-scoped annotation
 ```
 
 - Values: `member` (nothing happens), `root`, `isolated`. Anything else is
   treated as `member` and logged as a warning.
 - The per-container form wins over the pod-wide one for that container; the
   other containers keep the pod-wide value, or `member` if the pod has none.
-- A pod with no `cpuset-partition.nri.io` annotation at all gets the value of
+- A pod with no `cpuset-partition.suse.com` annotation at all gets the value of
   the `--partition-value-for-non-annotated-pod` flag, which is `member` unless
   set (see below).
 - The annotation is **ignored** unless the CPU Manager "static" policy  actually gave the
@@ -98,16 +98,16 @@ metadata:
 
 `--partition-value-for-non-annotated-pod=<member|root|isolated>` sets the
 partition applied to the containers that the CPU Manager gave exclusive cores
-to, in pods that carry **no** `cpuset-partition.nri.io` annotation at all. The
+to, in pods that carry **no** `cpuset-partition.suse.com` annotation at all. The
 default, `member`, keeps the plugin strictly opt-in.
 
-- It never applies to a pod that has any `cpuset-partition.nri.io/...`
+- It never applies to a pod that has any `cpuset-partition.suse.com/...`
   annotation, whatever the key or the value. In such a pod, a container that gets (from
   CPU Manager `static` policy) a set of exclusively assigned CPU cores but is not "covered"
   by any annotation stays `member`. For example, a pod defining two containers (`app1` and
-  `app2`) with only `cpuset-partition.nri.io/container.app1: isolated`  partitions `app1`
+  `app2`) with only `cpuset-partition.suse.com/container.app1: isolated`  partitions `app1`
   and leaves `app2` alone, whatever this flag says. So the flag can't override what the pod's
-  author asked for, and a pod can opt out entirely with `cpuset-partition.nri.io/pod: member`.
+  author asked for, and a pod can opt out entirely with `cpuset-partition.suse.com/pod: member`.
 - The same eligibility checks apply: Burstable, BestEffort and containers asking for a fractional
   amount of CPU cores in the scope of a Guaranteed QoS pod are left alone. Since they never
   asked for a partition, they are not reported as refused either.
@@ -321,7 +321,7 @@ a given node.
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--partition-value-for-non-annotated-pod` | `member` | Partition (`member`, `root` or `isolated`) applied to the containers with exclusive cpus of pods that carry no `cpuset-partition.nri.io` annotation at all. Never used for a pod with any such annotation. `member` leaves them alone. Any other value (matched exactly and case-sensitively) makes the plugin print an error and exit at startup. See [Pods with no annotation](#pods-with-no-annotation). |
+| `--partition-value-for-non-annotated-pod` | `member` | Partition (`member`, `root` or `isolated`) applied to the containers with exclusive cpus of pods that carry no `cpuset-partition.suse.com` annotation at all. Never used for a pod with any such annotation. `member` leaves them alone. Any other value (matched exactly and case-sensitively) makes the plugin print an error and exit at startup. See [Pods with no annotation](#pods-with-no-annotation). |
 | `--dry-run` | `false` | Log every cgroup write as `DRY RUN: would write` instead of performing it. |
 | `--log-level` | `info` | `debug`, `info`, `warn` or `error`. At `debug`, every container event and every cgroup write is logged. |
 | `--resync-period` | `10s` | How often to check that the partitions are still in place and repair them. `0` disables it, but then nothing repairs what never arrives as an NRI event (see [Lifecycle](#lifecycle)), so leave it on. |

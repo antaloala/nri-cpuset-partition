@@ -15,8 +15,8 @@ nri-cpuset-partition features:
 - Removes the exclusive cpus of a container from the kernel's SMP load balancing domain, dynamically and only for
   the containers that ask for it (the equivalent of `isolcpus=domain` for those cores only).
 - Opt-in per pod or per container through annotations:
-  - `cpuset-partition.nri.io/pod: <member|root|isolated>`
-  - `cpuset-partition.nri.io/container.<container_name>: <member|root|isolated>`
+  - `cpuset-partition.suse.com/pod: <member|root|isolated>`
+  - `cpuset-partition.suse.com/container.<container_name>: <member|root|isolated>`
 - Optional node-wide default for Guaranteed pods that carry no annotation at all.
 - Rebuilds its view from the current state of the node on every (re)connection to the container runtime, so
   plugin restarts, crashes and containerd restarts do not disturb running workloads, and stale reservations or
@@ -92,8 +92,8 @@ Then request a partition from a Guaranteed QoS pod whose container asks for an i
 ```yaml
 metadata:
   annotations:
-    cpuset-partition.nri.io/pod: isolated                        # pod-wide
-    cpuset-partition.nri.io/container.<container_name>: root     # container-scoped, wins over the pod-wide value
+    cpuset-partition.suse.com/pod: isolated                        # pod-wide
+    cpuset-partition.suse.com/container.<container_name>: root     # container-scoped, wins over the pod-wide value
 ```
 
 The annotation is ignored unless the CPU Manager actually gave the container exclusive cpus.
@@ -128,7 +128,7 @@ These parameters live under `configParameters.nriCpusetPartitionPlugin` and map 
 | `pluginIndex` | int | `50` | NRI plugin index, which decides the order of plugins (`--plugin-index`). Must be between 0 and 99; the chart renders it with exactly two digits, as containerd rejects anything else at registration. Leave room below for plugins that have to adjust resources before this one reads them |
 | `resyncPeriod` | string | `10s` | How often to check that the partitions are still in place and repair them (`--resync-period`). Kubelet's CPU Manager rewrites `cpuset.cpus` and invalidates partitions, so do not disable it (`0`) |
 | `logLevel` | string | `info` | `debug`, `info`, `warn` or `error` (`--log-level`). At `debug`, every container event and every cgroup write is logged |
-| `partitionValueForNonAnnotatedPod` | string | `member` | `cpuset.cpus.partition` value (`member`, `root` or `isolated`) for the containers given exclusive cpus by the CPU Manager in pods that carry no `cpuset-partition.nri.io` annotation at all (`--partition-value-for-non-annotated-pod`). `member` leaves them alone and keeps the plugin strictly opt-in. Never used for a pod with any such annotation. The chart fails to render for any other value |
+| `partitionValueForNonAnnotatedPod` | string | `member` | `cpuset.cpus.partition` value (`member`, `root` or `isolated`) for the containers given exclusive cpus by the CPU Manager in pods that carry no `cpuset-partition.suse.com` annotation at all (`--partition-value-for-non-annotated-pod`). `member` leaves them alone and keeps the plugin strictly opt-in. Never used for a pod with any such annotation. The chart fails to render for any other value |
 | `kubepodsCgroup` | string | `kubepods.slice` | Name of kubelet's pod cgroup tree below `/sys/fs/cgroup`, which depends on kubelet's cgroup driver: `kubepods.slice` with the systemd driver, `kubepods` with the cgroupfs driver (`--kubepods-cgroup`). Only used at startup, to clean up the reservations and partitions a previous run left behind; the plugin warns if it is wrong |
 | `dryRunMode` | bool | `false` | Log every cgroup write as `DRY RUN: would write` instead of performing it (`--dry-run`) |
 

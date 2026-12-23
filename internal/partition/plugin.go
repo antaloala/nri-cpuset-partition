@@ -46,7 +46,7 @@ type Config struct {
 	CleanupOnExit bool `json:"cleanupOnExit"`
 	// NonAnnotatedPodPartition is the cpuset.cpus.partition value applied to
 	// the containers that get exclusive cpus from the CPU Manager in a pod
-	// carrying no cpuset-partition.nri.io annotation at all. "member", the
+	// carrying no cpuset-partition.suse.com annotation at all. "member", the
 	// default, leaves them alone. It never applies to a pod that has any such
 	// annotation, even one only for other containers.
 	NonAnnotatedPodPartition string `json:"nonAnnotatedPodPartition"`

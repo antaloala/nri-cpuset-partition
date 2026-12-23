@@ -53,7 +53,7 @@ func run() error {
 		kubepods    = flag.String("kubepods-cgroup", defaults.KubepodsCgroup, "name of the pod cgroup tree below the cgroup root")
 		resync      = flag.Duration("resync-period", defaults.ResyncPeriod, "how often to re-check that the partitions are still in place (0 disables)")
 		cleanup     = flag.Bool("cleanup-on-exit", defaults.CleanupOnExit, "release every partition when the plugin stops")
-		nonAnnotPod = flag.String("partition-value-for-non-annotated-pod", defaults.NonAnnotatedPodPartition, "member, root or isolated: partition for containers with exclusive cpus in pods with no cpuset-partition.nri.io annotation at all (member: leave them alone)")
+		nonAnnotPod = flag.String("partition-value-for-non-annotated-pod", defaults.NonAnnotatedPodPartition, "member, root or isolated: partition for containers with exclusive cpus in pods with no cpuset-partition.suse.com annotation at all (member: leave them alone)")
 		dryRun      = flag.Bool("dry-run", false, "log the cgroup writes instead of performing them")
 		logLevel    = flag.String("log-level", "info", "debug, info, warn or error")
 		showVersion = flag.Bool("version", false, "print the version and exit")

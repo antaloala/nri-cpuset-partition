@@ -34,8 +34,8 @@
 <rect x="90" y="547" width="680" height="116" fill="#fff8dc" stroke="#b8a46a" stroke-width="1"/>
 <text x="104" y="565" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">Pod: memory|cpu requests == limits in every container -&gt; Guaranteed QoS</text>
 <text x="104" y="582" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">annotations:</text>
-<text x="104" y="599" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">   cpuset-partition.nri.io/pod: root</text>
-<text x="104" y="616" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">   cpuset-partition.nri.io/container.app1: isolated</text>
+<text x="104" y="599" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">   cpuset-partition.suse.com/pod: root</text>
+<text x="104" y="616" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">   cpuset-partition.suse.com/container.app1: isolated</text>
 <text x="104" y="633" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">app1: cpu 3   |   app2: cpu 2   |   sidecar: cpu 500m</text>
 <text x="104" y="650" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">Node (e.g.): cpus 0-15 online, reservedSystemCPUs 0-1</text>
 <line x1="197" y1="700" x2="563" y2="700" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
