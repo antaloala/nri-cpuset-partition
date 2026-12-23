@@ -167,7 +167,7 @@ applies for two containers in the scope of the same Guaranteed QoS pod (i.e., wr
 | `StopContainer` (last container of the pod stopped)       | release the pod's reservation from the ancestors            |
 | `RemoveContainer`, `StopPodSandbox`, `RemovePodSandbox` | same, as backstops                          |
 | `Shutdown`                              | runtime going down: nothing, unless `--cleanup-on-exit` is set, then release every partition and reservation |
-| every `--resync-period` (10s)           | repair partitions kubelet knocked out, follow a changed cpuset |
+| every `--resync-period` (10s), not an NRI event | repair what never arrives as an NRI event: partitions back to `member` or `invalid`, a changed cpuset, earlier failed writes; release the reservation of pods whose cgroup is gone |
 
 A container that stops while siblings in the same pod are still running has
 its partition demoted immediately, but its cores stay reserved on the
@@ -186,9 +186,26 @@ marginally early is the safe direction: the CPU Manager still holds the assignme
 point, so no other pod can be given those cores, whereas releasing late risks two sibling
 pod slices claiming the same cpu as exclusive, which the kernel would reject with `EINVAL`.
 
-The periodic resync is not a safety net, it is load-bearing: a kubelet
-restart, a CPU Manager reconcile or a container update rewrites `cpuset.cpus`
-and invalidates the partition, and the plugin has to put it back.
+Two independent periodic loops are involved, and they happen to share the same
+10s default (see the end of the
+[sequence diagram](./docs/annotated-pod-creation-sequence.svg)):
+
+- **kubelet's CPU Manager reconcile loop** (kubelet's `cpuManagerReconcilePeriod`).
+  It pushes cpuset changes through the CRI (`UpdateContainerResources`), and so
+  do kubelet restarts and container updates. containerd turns each of them into
+  `UpdateContainer` / `PostUpdateContainer` NRI events, so the plugin is told
+  about them and handles them as shown in the table above.
+- **The plugin's own resync loop** (`--resync-period`), independent of kubelet.
+  It repairs what never arrives as an NRI event:
+  - partitions the kernel marked `invalid`, or that went back to `member`;
+  - ancestors' `cpuset.cpus.exclusive` reset outside the plugin, e.g. by a
+    `systemctl daemon-reload` (see [Operational hazards](#operational-hazards));
+  - writes that failed earlier, e.g. a partition rejected while a sibling pod
+    slice still held its cpus, or a container cgroup not created yet at
+    `PostStartContainer`;
+  - a container cpuset that changed underneath it;
+  - pods whose cgroup is gone without the plugin having seen them stop: their
+    reservation is released instead of being held forever.
 
 ### Plugin restarts, crashes and pods creations that predate the plugin deployment
 
@@ -307,7 +324,7 @@ a given node.
 | `--partition-value-for-non-annotated-pod` | `member` | Partition (`member`, `root` or `isolated`) applied to the containers with exclusive cpus of pods that carry no `cpuset-partition.nri.io` annotation at all. Never used for a pod with any such annotation. `member` leaves them alone. Any other value (matched exactly and case-sensitively) makes the plugin print an error and exit at startup. See [Pods with no annotation](#pods-with-no-annotation). |
 | `--dry-run` | `false` | Log every cgroup write as `DRY RUN: would write` instead of performing it. |
 | `--log-level` | `info` | `debug`, `info`, `warn` or `error`. At `debug`, every container event and every cgroup write is logged. |
-| `--resync-period` | `10s` | How often to check that the partitions are still in place and repair them. `0` disables it, but kubelet's CPU Manager rewrites `cpuset.cpus` and invalidates partitions, so leave it on. |
+| `--resync-period` | `10s` | How often to check that the partitions are still in place and repair them. `0` disables it, but then nothing repairs what never arrives as an NRI event (see [Lifecycle](#lifecycle)), so leave it on. |
 | `--cleanup-on-exit` | `false` | Release every partition and reservation when the plugin stops. Off by default so that restarting or upgrading the plugin doesn't disturb running workloads. |
 | `--plugin-name` | `cpuset-partition` | Name the plugin registers with in NRI. |
 | `--plugin-index` | `10` | NRI plugin index, which decides the order of plugins. Must be exactly two digits: containerd rejects anything else at registration, and the plugin then retries forever without running. The Helm chart sets `50`. |

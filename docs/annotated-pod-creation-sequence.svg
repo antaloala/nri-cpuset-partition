@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="3530" viewBox="0 0 1900 3530">
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="3766" viewBox="0 0 1900 3766">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 L3,5 Z" fill="#000"/></marker></defs>
-<rect width="1900" height="3530" fill="#fff"/>
-<rect x="60.0" y="38" width="903.0" height="3454" fill="none" stroke="#2a7fd4" stroke-width="1.2" stroke-dasharray="3,3"/>
+<rect width="1900" height="3766" fill="#fff"/>
+<rect x="60.0" y="38" width="903.0" height="3690" fill="none" stroke="#2a7fd4" stroke-width="1.2" stroke-dasharray="3,3"/>
 <text x="511.5" y="30" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">kubelet</text>
-<rect x="975.0" y="38" width="900.0" height="3454" fill="none" stroke="#2a7fd4" stroke-width="1.2" stroke-dasharray="3,3"/>
+<rect x="975.0" y="38" width="900.0" height="3690" fill="none" stroke="#2a7fd4" stroke-width="1.2" stroke-dasharray="3,3"/>
 <text x="1425.0" y="30" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">Container runtime (NRI socket /var/run/nri/nri.sock)</text>
-<line x1="190" y1="100" x2="190" y2="3430" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="570" y1="100" x2="570" y2="3430" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="1100" y1="100" x2="1100" y2="3430" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="1500" y1="100" x2="1500" y2="3430" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="190" y1="100" x2="190" y2="3666" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="570" y1="100" x2="570" y2="3666" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1100" y1="100" x2="1100" y2="3666" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1500" y1="100" x2="1500" y2="3666" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
 <line x1="20" y1="150" x2="1880" y2="150" stroke="#888" stroke-width="1" stroke-dasharray="2,4"/>
 <text x="30" y="168" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#444" text-anchor="start">Kubelet start-up: CPU Manager state before the pod arrives</text>
 <rect x="563" y="176" width="14" height="86" fill="#fff" stroke="#000" stroke-width="1.2"/>
@@ -168,44 +168,55 @@
 <text x="1014" y="3028" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">2-4: isolated partition (own scheduling domain, no load balancing)</text>
 <text x="1014" y="3045" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">5-6: root partition (own scheduling domain, load balancing between 5 and 6)</text>
 <text x="1014" y="3062" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">Both leave the effective cpuset of kubepods.slice; sidecar keeps sharing 7-15</text>
-<line x1="577" y1="3167" x2="1093" y2="3167" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
-<text x="835.0" y="3144" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">40. reconcileState: UpdateContainerResources</text>
-<text x="835.0" y="3161" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">(containers whose cpuset changed, e.g. the shared pool)</text>
-<line x1="1107" y1="3208" x2="1493" y2="3208" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
-<text x="1300.0" y="3202" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">41. UpdateContainer / PostUpdateContainer (NRI)</text>
-<rect x="1493" y="3230" width="14" height="69" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<path d="M1507,3238 H1532 V3291 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
-<text x="1542" y="3252.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">42. sidecar: out of scope again (WARN again).</text>
-<text x="1542" y="3269.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      app1 / app2: dismantle the partition before</text>
-<text x="1542" y="3286.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      the update, rebuild it after</text>
-<rect x="1493" y="3315" width="14" height="69" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<path d="M1507,3323 H1532 V3376 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
-<text x="1542" y="3337.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">43. Resync (--resync-period): partition</text>
-<text x="1542" y="3354.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      invalid or back to member, or cpuset</text>
-<text x="1542" y="3371.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      changed? Repair it</text>
-<rect x="40" y="3101" width="1820" height="303" fill="none" stroke="#000" stroke-width="1.2"/>
-<path d="M40,3101 H226 V3115 L216,3125 H40 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="50" y="3118" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#000" text-anchor="start">loop  [every 10 s]</text>
+<rect x="310" y="3137" width="640.0" height="48" fill="#fff8dc" stroke="#b8a46a" stroke-width="1"/>
+<text x="324" y="3155" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">kubelet's own loop: cpuset changes go through the CRI (UpdateContainerResources),</text>
+<text x="324" y="3172" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">so containerd tells the plugin about them with NRI events (steps 41-42).</text>
+<line x1="577" y1="3239" x2="1093" y2="3239" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="835.0" y="3216" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">40. reconcileState: UpdateContainerResources</text>
+<text x="835.0" y="3233" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">(containers whose cpuset changed, e.g. the shared pool)</text>
+<line x1="1107" y1="3280" x2="1493" y2="3280" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1300.0" y="3274" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">41. UpdateContainer / PostUpdateContainer (NRI)</text>
+<rect x="1493" y="3302" width="14" height="69" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1507,3310 H1532 V3363 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1542" y="3324.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">42. sidecar: out of scope again (WARN again).</text>
+<text x="1542" y="3341.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      app1 / app2: dismantle the partition before</text>
+<text x="1542" y="3358.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      the update, rebuild it after</text>
+<rect x="40" y="3101" width="1820" height="290" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M40,3101 H559 V3115 L549,3125 H40 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="50" y="3118" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#000" text-anchor="start">loop  [kubelet cpuManagerReconcilePeriod, default 10 s]</text>
+<rect x="1000" y="3451" width="840" height="65" fill="#fff8dc" stroke="#b8a46a" stroke-width="1"/>
+<text x="1014" y="3469" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">The plugin's own loop, independent of kubelet: it repairs what never arrives as an NRI</text>
+<text x="1014" y="3486" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">event (partitions invalidated by the kernel or systemd, failed writes, pod cgroups gone</text>
+<text x="1014" y="3503" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" xml:space="preserve">without a stop event).</text>
+<rect x="1493" y="3534" width="14" height="86" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1507,3542 H1532 V3612 H1509" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="1542" y="3556.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">43. Resync: partition invalid or back to member,</text>
+<text x="1542" y="3573.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      cpuset changed, earlier write failed, or</text>
+<text x="1542" y="3590.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      pod cgroup gone? Repair it / release the</text>
+<text x="1542" y="3607.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#000" text-anchor="start" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">      pod's reservation</text>
+<rect x="40" y="3415" width="1820" height="225" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M40,3415 H460 V3429 L450,3439 H40 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="50" y="3432" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#000" text-anchor="start">loop  [plugin --resync-period, default 10 s]</text>
 <rect x="75.0" y="50" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="190" y="80.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">kubelet</text>
-<rect x="75.0" y="3430" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="190" y="3460.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">kubelet</text>
+<rect x="75.0" y="3666" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="190" y="3696.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">kubelet</text>
 <rect x="455.0" y="50" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="570" y="71.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">CPU Manager</text>
 <text x="570" y="89.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">(static, strict-cpu-reservation)</text>
-<rect x="455.0" y="3430" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="570" y="3451.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">CPU Manager</text>
-<text x="570" y="3469.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">(static, strict-cpu-reservation)</text>
+<rect x="455.0" y="3666" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="570" y="3687.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">CPU Manager</text>
+<text x="570" y="3705.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">(static, strict-cpu-reservation)</text>
 <rect x="985.0" y="50" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="1100" y="71.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">containerd</text>
 <text x="1100" y="89.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">(CRI + NRI)</text>
-<rect x="985.0" y="3430" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="1100" y="3451.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">containerd</text>
-<text x="1100" y="3469.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">(CRI + NRI)</text>
+<rect x="985.0" y="3666" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="1100" y="3687.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">containerd</text>
+<text x="1100" y="3705.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">(CRI + NRI)</text>
 <rect x="1385.0" y="50" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="1500" y="71.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">cpuset-partition</text>
 <text x="1500" y="89.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">NRI plugin</text>
-<rect x="1385.0" y="3430" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
-<text x="1500" y="3451.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">cpuset-partition</text>
-<text x="1500" y="3469.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">NRI plugin</text>
+<rect x="1385.0" y="3666" width="230" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="1500" y="3687.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#000" text-anchor="middle">cpuset-partition</text>
+<text x="1500" y="3705.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#000" text-anchor="middle">NRI plugin</text>
 </svg>
